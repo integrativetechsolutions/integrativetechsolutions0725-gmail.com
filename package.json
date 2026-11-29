@@ -6,6 +6,7 @@
   "scripts": {
     "install:all": "npm ci --prefix server --omit=dev && npm ci --prefix client --include=dev",
     "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "prebuild": "npm run install:all",
     "build": "npm run build --prefix client",
     "seed": "npm run seed --prefix server",
     "start": "npm start --prefix server"

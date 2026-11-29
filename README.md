@@ -47,8 +47,7 @@ Open http://localhost:5173. The admin panel is at http://localhost:5173/#/admin 
 The simplest setup is one Node.js server that runs the API **and** serves the built website.
 
 ```bash
-npm run install:all
-npm run build      # builds client/dist
+npm run build      # installs server/client dependencies and builds client/dist
 npm run seed       # first time only
 npm start          # serves the site and API on PORT (default 5000)
 ```
@@ -64,7 +63,7 @@ Connect the repository and select the `main` branch. Use the repository root as 
 
 Add your custom domain in the host dashboard, use the DNS record provided by the host, and enable HTTPS. The health check path is `/api/health`. When using a reverse proxy, set `TRUST_PROXY` to the trusted proxy addresses or subnets so rate limits use the visitor’s address. Use a single application instance with the local upload disk and in-memory rate limits.
 
-- Build command: `npm run install:all && npm run build`
+- Build command: `npm run build`
 - Start command: `npm start`
 - Add the variables from `server/.env.example` in the dashboard.
 - **Important:** add a persistent disk mounted at `server/uploads`, otherwise uploaded photos are lost on every redeploy.

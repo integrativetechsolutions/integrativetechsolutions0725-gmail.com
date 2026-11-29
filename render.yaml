@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: integrative-tech-solutions-site
+    runtime: static
+    branch: main
+    buildCommand: npm ci --prefix client --include=dev && npm run build --prefix client
+    staticPublishPath: client/dist
+    domains:
+      - integrativetechsolutions.io
+    envVars:
+      - key: VITE_API_URL
+        value: https://api.integrativetechsolutions.io

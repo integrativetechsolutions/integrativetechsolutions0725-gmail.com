@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, MotionConfig, useScroll, useSpring } from "framer-motion";
 import { api, auth } from "./lib/api";
+import { PROJECTS } from "../../server/src/seedData";
 import { Nav, Footer, WhatsApp } from "./components/ui";
 import { Home } from "./pages/Home";
 import { ProjectsPage } from "./pages/Projects";
@@ -24,6 +25,8 @@ function useRoute() {
   return r;
 }
 
+const starterProjects = PROJECTS.map(project => ({ ...project, id: project.slug, featured: true }));
+
 export default function App() {
   const route = useRoute();
   const [projects, setProjects] = useState(null);
@@ -31,13 +34,21 @@ export default function App() {
   const [token, setToken] = useState(auth.get());
 
   const refresh = useCallback(async () => {
-    try {
-      const [p, s] = await Promise.all([api.get("/api/projects"), api.get("/api/settings")]);
-      setProjects(p || []); setSite(s || {});
-    } catch (e) { setProjects(x => x || []); }
+    await Promise.allSettled([
+      api.get("/api/projects").then(p => { if (Array.isArray(p)) setProjects(p); }),
+      api.get("/api/settings").then(s => { if (s && typeof s === "object") setSite(s); }),
+    ]);
   }, []);
 
-  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => {
+    refresh();
+    window.addEventListener("focus", refresh);
+    window.addEventListener("online", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("online", refresh);
+    };
+  }, [refresh]);
   useEffect(() => {
     const out = () => setToken(null);
     window.addEventListener("its-logout", out);
@@ -51,17 +62,18 @@ export default function App() {
   const logout = () => { auth.set(null); setToken(null); };
 
   let page;
+  const publicProjects = projects ?? starterProjects;
   switch (route[0]) {
-    case "projects": page = <ProjectsPage projects={projects} />; break;
-    case "project": page = <ProjectDetail id={route[1]} projects={projects} />; break;
+    case "projects": page = <ProjectsPage projects={publicProjects} />; break;
+    case "project": page = <ProjectDetail id={route[1]} projects={publicProjects} />; break;
     case "services": page = <ServicesPage area={route[1]} />; break;
-    case "lab": page = <LabPage projects={projects} />; break;
+    case "lab": page = <LabPage projects={publicProjects} />; break;
     case "about": page = <AboutPage site={site} />; break;
     case "contact": page = <ContactPage site={site} />; break;
     case "admin": page = token
       ? <Admin projects={projects} site={site} refresh={refresh} onLogout={logout} />
       : <Login onLogin={t => { auth.set(t); setToken(t); }} />; break;
-    default: page = <Home projects={projects} />;
+    default: page = <Home projects={publicProjects} />;
   }
 
   return (

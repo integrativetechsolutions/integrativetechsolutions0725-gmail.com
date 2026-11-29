@@ -12,11 +12,18 @@ async function request(method, url, body, isForm) {
   const token = auth.get();
   if (token) headers.Authorization = "Bearer " + token;
   if (body && !isForm) headers["Content-Type"] = "application/json";
-  const res = await fetch(BASE + url, { method, headers, body: isForm ? body : body ? JSON.stringify(body) : undefined });
+  const unavailable = "The online service is temporarily unavailable. Please try again in a moment.";
+  let res;
+  try {
+    res = await fetch(BASE + url, { method, headers, signal: AbortSignal.timeout(isForm ? 180000 : 60000), body: isForm ? body : body ? JSON.stringify(body) : undefined });
+  } catch {
+    throw new Error(unavailable);
+  }
   let data = null;
   try { data = await res.json(); } catch {}
   if (res.status === 401 && token) { auth.set(null); window.dispatchEvent(new Event("its-logout")); }
-  if (!res.ok) throw new Error(data?.error || `Request failed (${res.status})`);
+  if (!res.ok) throw new Error(data?.error || unavailable);
+  if (data === null && res.status !== 204) throw new Error(unavailable);
   return data;
 }
 

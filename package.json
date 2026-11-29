@@ -1,0 +1,19 @@
+{
+  "name": "integrative-tech-solutions-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Company website with admin panel — React + Framer Motion frontend, Node.js + Express + MongoDB backend.",
+  "scripts": {
+    "install:all": "npm ci --prefix server --omit=dev && npm ci --prefix client --include=dev",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "seed": "npm run seed --prefix server",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

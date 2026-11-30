@@ -10,3 +10,8 @@ server/uploads/*
 .env.*
 !.env.example
 *.log
+
+# Private deployment handover and Word lock files must never be published.
+*Private Site Handover.docx
+~$*.docx
+Private site records/

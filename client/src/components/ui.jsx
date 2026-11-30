@@ -38,7 +38,7 @@ export function CTA() {
     <section className="cta-band">
       <div className="wrap">
         <Reveal><h2>Have an idea worth building?</h2></Reveal>
-        <Reveal delay={.1}><a href="#/contact" className="btn">Start a project <Arrow /></a></Reveal>
+        <Reveal delay={.1}><a href="/contact" className="btn">Start a project <Arrow /></a></Reveal>
       </div>
     </section>
   );
@@ -74,18 +74,18 @@ export function Nav({ route, canEdit, site }) {
     <>
       <header className={"nav" + (scrolled ? " scrolled" : "")}>
         <div className="wrap nav-inner">
-          <a href="#/" className="brand"><Logo /><span>{site.name || "Integrative Tech Solutions"}<small>R&amp;D · devices · software</small></span></a>
+          <a href="/" className="brand"><Logo /><span>{site.name || "Integrative Tech Solutions"}<small>R&amp;D · devices · software</small></span></a>
           <nav className="links" aria-label="Main">
             <LayoutGroup id="nav">
               {items.map(([k, l]) => (
-                <a key={k} href={"#/" + k} className={cur === k ? "active" : ""}>
+                <a key={k} href={"/" + k} className={cur === k ? "active" : ""}>
                   {cur === k && <motion.span layoutId="navpill" className="pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                   {l}
                 </a>
               ))}
             </LayoutGroup>
           </nav>
-          <a href="#/contact" className="btn small cta">Start a project</a>
+          <a href="/contact" className="btn small cta">Start a project</a>
           <button className="menu-btn" aria-label="Open menu" onClick={() => setOpen(true)}>
             <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
           </button>
@@ -98,7 +98,7 @@ export function Nav({ route, canEdit, site }) {
               <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
             {[["", "Home"], ...items].map(([k, l], i) => (
-              <motion.a key={k} href={"#/" + k} onClick={() => setOpen(false)} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .05 * i, ease, duration: .5 }}>{l}</motion.a>
+              <motion.a key={k} href={"/" + k} onClick={() => setOpen(false)} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .05 * i, ease, duration: .5 }}>{l}</motion.a>
             ))}
           </motion.div>
         )}
@@ -116,22 +116,22 @@ export function Footer({ site, canEdit }) {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <a href="#/" className="brand" style={{ color: "var(--text)", marginBottom: 16 }}><Logo /><span>{name}</span></a>
+            <a href="/" className="brand" style={{ color: "var(--text)", marginBottom: 16 }}><Logo /><span>{name}</span></a>
             <p style={{ margin: "14px 0 0", maxWidth: "36ch" }}>{site.about || "Research, connected devices, software, AI and 3D printing — built by one team, from first prototype to everyday use."}</p>
             {socials.length > 0 && <div className="socials">{socials.map(k => (
               <a key={k} href={site[k]} target="_blank" rel="noopener noreferrer" aria-label={k}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill={k === "linkedin" ? "currentColor" : "none"} stroke={k === "linkedin" ? "none" : "currentColor"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={SOCIAL[k]} /></svg>
               </a>))}</div>}
           </div>
-          <div><h4>Services</h4><ul>{[["Software development", "Software development"], ["Web development", "Web development"], ["Mobile apps", "Mobile apps"], ["IoT and embedded systems", "IoT and embedded"], ["R&D and innovation", "R&D, consulting and training"], ["AI and machine learning", "AI and machine learning"], ["3D printing and design", "3D printing and design"], ["Healthcare technology", "Healthcare technology"]].map(([label, group]) => <li key={label}><a href={"#/services/" + slugify(group)}>{label}</a></li>)}</ul></div>
-          <div><h4>Company</h4><ul><li><a href="#/about">About us</a></li><li><a href="#/projects">Projects</a></li><li><a href="#/lab">R&amp;D lab</a></li><li><a href="#/services">All services</a></li><li><a href="#/contact">Contact</a></li><li><a href="#/admin">{canEdit ? "Admin" : "Team login"}</a></li></ul></div>
+          <div><h4>Services</h4><ul>{[["Software development", "Software development"], ["Web development", "Web development"], ["Mobile apps", "Mobile apps"], ["IoT and embedded systems", "IoT and embedded"], ["R&D and innovation", "R&D, consulting and training"], ["AI and machine learning", "AI and machine learning"], ["3D printing and design", "3D printing and design"], ["Healthcare technology", "Healthcare technology"]].map(([label, group]) => <li key={label}><a href={"/services/" + slugify(group)}>{label}</a></li>)}</ul></div>
+          <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/projects">Projects</a></li><li><a href="/lab">R&amp;D lab</a></li><li><a href="/services">All services</a></li><li><a href="/contact">Contact</a></li><li><a href="/admin">{canEdit ? "Admin" : "Team login"}</a></li></ul></div>
           <div><h4>Contact</h4><ul>
             {site.email && <li><a href={"mailto:" + site.email}>{site.email}</a></li>}
             {site.phone && <li><a href={"tel:" + site.phone.replace(/\s/g, "")}>{site.phone}</a></li>}
             {site.whatsapp && <li><a href={waLink(site.whatsapp)} target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>}
             {site.address && <li style={{ whiteSpace: "pre-line" }}>{site.address}</li>}
             {site.hours && <li>{site.hours}</li>}
-            {!site.email && !site.phone && !site.address && <li><a href="#/contact">Send us a message</a></li>}
+            {!site.email && !site.phone && !site.address && <li><a href="/contact">Send us a message</a></li>}
           </ul></div>
         </div>
         <div className="foot-bottom"><span>© {new Date().getFullYear()} {name}. All rights reserved.</span><span>Designed and built in-house.</span></div>

@@ -20,7 +20,7 @@ export function Home({ projects }) {
           {projects == null ? <div className="empty">Loading projects…</div> :
             projects.length === 0 ? <div className="empty">No projects are published yet. Add one from the admin page.</div> :
               <div className="pcards">{projects.filter(p => p.featured !== false).slice(0, 6).map((p, i) => <ProjectCard key={p.id} p={p} i={i} />)}</div>}
-          {projects && projects.length > 0 && <div style={{ marginTop: 30 }}><a href="#/projects" className="btn ghost small">View all projects <Arrow /></a></div>}
+          {projects && projects.length > 0 && <div style={{ marginTop: 30 }}><a href="/projects" className="btn ghost small">View all projects <Arrow /></a></div>}
         </div>
       </section>
       <LiveLab projects={projects} />

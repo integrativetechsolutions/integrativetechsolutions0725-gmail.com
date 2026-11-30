@@ -12,27 +12,30 @@ export function ContactPage({ site }) {
   const set = k => e => setForm({ ...form, [k]: e.target.value });
   const submit = async e => {
     e.preventDefault();
+    if (state.k === "busy") return;
     if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email) || !form.message.trim()) { setState({ k: "err", msg: "Add your name, a valid email and a message to send." }); return; }
     setState({ k: "busy", msg: "" });
     try {
-      await api.post("/api/inquiries", form);
-      setState({ k: "ok", msg: "Message sent. We'll reply by email." });
+      const result = await api.post("/api/inquiries", form);
+      if (result?.ok !== true) throw new Error("We could not confirm receipt. Please email your enquiry directly.");
+      setState({ k: "ok", msg: "Your enquiry has been received by our team. We'll reply by email." });
       setForm({ name: "", email: "", company: "", service: SERVICE_GROUPS[0].items[0][0], message: "" });
-    } catch (err) { setState({ k: "err", msg: err.message || (site.email ? `Your message couldn't be sent. Email us at ${site.email}.` : "Your message couldn't be sent. Try again later.") }); }
+    } catch (err) { setState({ k: "err", msg: (err.message || "We couldn't confirm receipt.") + " Your message is still here. Use Email your enquiry below to contact us directly." }); }
   };
   return (
     <>
       <PageTop title="Let's build it" text="Tell us what you're working on. We usually reply within two working days." />
       <div className="wrap contact-grid">
         <motion.form className="form" onSubmit={submit} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2, duration: .8, ease }} noValidate>
-          <label className="f">Name<input value={form.name} onChange={set("name")} autoComplete="name" /></label>
-          <label className="f">Email<input type="email" value={form.email} onChange={set("email")} autoComplete="email" /></label>
-          <label className="f">Company<input value={form.company} onChange={set("company")} autoComplete="organization" /></label>
+          <label className="f">Name<input required maxLength={100} value={form.name} onChange={set("name")} autoComplete="name" /></label>
+          <label className="f">Email<input required maxLength={160} type="email" value={form.email} onChange={set("email")} autoComplete="email" /></label>
+          <label className="f">Company<input maxLength={120} value={form.company} onChange={set("company")} autoComplete="organization" /></label>
           <label className="f">Service<select value={form.service} onChange={set("service")}>{SERVICE_GROUPS.map(g => <optgroup key={g.name} label={g.name}>{g.items.map(([n]) => <option key={n}>{n}</option>)}</optgroup>)}<option>Partner on a project</option><option>Something else</option></select></label>
-          <label className="f full">Message<textarea value={form.message} onChange={set("message")} /></label>
+          <label className="f full">Message<textarea required maxLength={5000} value={form.message} onChange={set("message")} /></label>
           <div className="full" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
             <button className="btn" disabled={state.k === "busy"}>{state.k === "busy" ? "Sending…" : "Send message"} <Arrow /></button>
             <AnimatePresence mode="wait">{state.msg && <motion.span key={state.msg} className={"note " + (state.k === "ok" ? "ok" : "err")} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} role="status">{state.msg}</motion.span>}</AnimatePresence>
+            <a className="btn ghost" href={"mailto:" + site.email + "?subject=" + encodeURIComponent("Project enquiry — " + form.service) + "&body=" + encodeURIComponent("Name: " + form.name + "\nCompany: " + form.company + "\nEmail: " + form.email + "\n\n" + form.message)}>Email your enquiry</a>
           </div>
         </motion.form>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .35 }}>

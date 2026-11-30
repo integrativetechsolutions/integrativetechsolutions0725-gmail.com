@@ -23,7 +23,7 @@ export function AboutPage({ site }) {
             <div className="aside-box">
               {facts.length ? <div className="facts">{facts.map(([k, v]) => <div key={k}><small>{k}</small><span>{v}</span></div>)}</div>
                 : <div className="facts"><div><small>Focus</small><span>R&amp;D, software, IoT, AI and 3D printing</span></div><div><small>Industries</small><span>Healthcare, agriculture, education and business</span></div></div>}
-              <a href="#/contact" className="btn" style={{ marginTop: 26 }}>Get in touch</a>
+              <a href="/contact" className="btn" style={{ marginTop: 26 }}>Get in touch</a>
             </div>
           </Reveal>
         </div>

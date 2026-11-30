@@ -25,7 +25,7 @@ export function ProjectsPage({ projects }) {
           <motion.div layout className="grid-projects">
             <AnimatePresence mode="popLayout">
               {list.map(p => (
-                <motion.a layout key={p.id} href={"#/project/" + p.id} className="tile" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .94 }} transition={{ duration: .45, ease }} whileHover={{ y: -6 }}>
+                <motion.a layout key={p.id} href={"/project/" + p.id} className="tile" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .94 }} transition={{ duration: .45, ease }} whileHover={{ y: -6 }}>
                   <div className="tile-media"><Media p={p} /></div>
                   <div className="tile-body"><Status s={p.status} /><h3>{p.title}</h3><p>{p.tagline}</p></div>
                 </motion.a>

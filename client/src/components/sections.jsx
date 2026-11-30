@@ -24,8 +24,8 @@ export function Hero() {
           We are a research and engineering company. We design connected devices, AI and software — from the first prototype to a product people rely on every day.
         </motion.p>
         <motion.div className="hero-row" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .85, duration: .8, ease }}>
-          <a href="#/projects" className="btn">See our projects <Arrow /></a>
-          <a href="#/contact" className="btn ghost">Start a project</a>
+          <a href="/projects" className="btn">See our projects <Arrow /></a>
+          <a href="/contact" className="btn ghost">Start a project</a>
         </motion.div>
         <motion.div className="readout" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
           <span>Live signal from</span>
@@ -42,7 +42,7 @@ export function Hero() {
 
 export function ProjectCard({ p, i }) {
   return (
-    <motion.a href={"#/project/" + p.id} className="pcard" style={{ "--accent": p.accent }}
+    <motion.a href={"/project/" + p.id} className="pcard" style={{ "--accent": p.accent }}
       initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: .7, ease, delay: (i % 3) * .1 }} whileHover={{ y: -6 }}>
       <div className="pcard-media"><Media p={p} />{p.gallery?.length > 0 && <span className="pbadge"><i />{p.gallery.length} live {p.gallery.length === 1 ? "photo" : "photos"}</span>}</div>
       <div className="pcard-body">
@@ -108,7 +108,7 @@ export function LiveLab({ projects }) {
         </div>
         <div className="live-row">
           {latest.map((g, i) => (
-            <motion.a key={g.id} href={"#/project/" + g.p.id} className="live-tile" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .6, ease, delay: (i % 4) * .07 }}>
+            <motion.a key={g.id} href={"/project/" + g.p.id} className="live-tile" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .6, ease, delay: (i % 4) * .07 }}>
               {g.type === "video" ? <video src={g.url} muted loop playsInline autoPlay /> : <img src={g.url} alt={g.caption || g.p.title} loading="lazy" />}
               <span className="pbadge" style={{ left: 12, right: "auto" }}><i />{timeAgo(g.at)}</span>
               <span className="lt-info"><b>{g.caption || g.p.title}</b><span style={{ color: g.p.accent }}>{g.p.title}</span></span>
@@ -185,7 +185,7 @@ export function ServiceCatalogue({ area }) {
                   </motion.div>
                 ))}
               </div>
-              <a href="#/contact" className="btn ghost small" style={{ marginTop: 24 }}>Get a quote for {g.name} <Arrow /></a>
+              <a href="/contact" className="btn ghost small" style={{ marginTop: 24 }}>Get a quote for {g.name} <Arrow /></a>
             </motion.div>
           </AnimatePresence>
         </div>

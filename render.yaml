@@ -5,6 +5,10 @@ services:
     branch: main
     buildCommand: npm ci --prefix client --include=dev && npm run build --prefix client
     staticPublishPath: client/dist
+    routes:
+      - type: rewrite
+        source: /project/*
+        destination: /project-shell.html
     domains:
       - integrativetechsolutions.io
     envVars:

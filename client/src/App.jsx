@@ -13,12 +13,16 @@ import { ContactPage } from "./pages/Contact";
 import { Admin } from "./admin/Admin";
 import { Login } from "./admin/Login";
 
-// Hash routing keeps the site working on any static host without server rewrites.
-function useRoute() {
-  const get = () => (window.location.hash.replace(/^#\/?/, "") || "").split("/");
+// Retain old shared hash links while publishing crawlable page paths.
+function useRoute(initialPath) {
+  const get = () => (initialPath ?? (typeof window === "undefined" ? "/" : window.location.pathname)).replace(/^\/+|\/+$/g, "").split("/");
   const [r, setR] = useState(get);
   useEffect(() => {
-    const f = () => { setR(get()); window.scrollTo(0, 0); };
+    const f = () => {
+      if (/^#\/[a-z0-9/-]*$/i.test(window.location.hash)) window.location.replace(window.location.hash.slice(1));
+      else setR(get());
+    };
+    f();
     window.addEventListener("hashchange", f);
     return () => window.removeEventListener("hashchange", f);
   }, []);
@@ -27,16 +31,16 @@ function useRoute() {
 
 const starterProjects = PROJECTS.map(project => ({ ...project, id: project.slug, featured: true }));
 
-export default function App() {
-  const route = useRoute();
+export default function App({ initialPath }) {
+  const route = useRoute(initialPath);
   const [projects, setProjects] = useState(null);
-  const [site, setSite] = useState({});
+  const [site, setSite] = useState({ email: "integrativetechsolutions0725@gmail.com" });
   const [token, setToken] = useState(auth.get());
 
   const refresh = useCallback(async () => {
     await Promise.allSettled([
       api.get("/api/projects").then(p => { if (Array.isArray(p)) setProjects(p); }),
-      api.get("/api/settings").then(s => { if (s && typeof s === "object") setSite(s); }),
+      api.get("/api/settings").then(s => { if (s && typeof s === "object") setSite({ ...s, email: s.email || "integrativetechsolutions0725@gmail.com" }); }),
     ]);
   }, []);
 
@@ -55,7 +59,6 @@ export default function App() {
     if (token) api.get("/api/auth/me").catch(() => {});
     return () => window.removeEventListener("its-logout", out);
   }, []);
-  useEffect(() => { document.title = (site.name || "Integrative Tech Solutions") + " — R&D, devices and software"; }, [site.name]);
 
   const { scrollYProgress } = useScroll();
   const prog = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });

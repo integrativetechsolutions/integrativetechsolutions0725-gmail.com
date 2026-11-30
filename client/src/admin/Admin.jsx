@@ -144,12 +144,20 @@ export function Admin({ projects, site, refresh, onLogout }) {
   const [toast, setToast] = useState("");
   const [confirm, setConfirm] = useState(null);
   const [inq, setInq] = useState(null);
+  const [inboxError, setInboxError] = useState("");
   const [siteForm, setSiteForm] = useState(site);
   useEffect(() => setSiteForm(site), [site]);
   const flash = m => { setToast(m); setTimeout(() => setToast(""), 2400); };
   const uploader = { upload: file => api.upload(file) };
 
-  const loadInbox = () => api.get("/api/inquiries").then(setInq).catch(() => setInq([]));
+  const loadInbox = async () => {
+    setInboxError("");
+    try {
+      const messages = await api.get("/api/inquiries");
+      if (!Array.isArray(messages)) throw new Error("The inbox response was invalid.");
+      setInq(messages);
+    } catch (error) { setInboxError(error.message || "Unable to load enquiries."); }
+  };
   useEffect(() => { if (tab === "inbox") loadInbox(); }, [tab]);
 
   const list = projects || [];
@@ -205,7 +213,7 @@ export function Admin({ projects, site, refresh, onLogout }) {
                         <td><Status s={p.status} /></td>
                         <td>{p.featured !== false ? "Shown" : "Hidden"}</td>
                         <td>{p.mediaUrl ? (p.mediaType === "video" ? "Video" : "Photo") : "Animated"}</td><td>{(p.gallery || []).length}</td>
-                        <td style={{ textAlign: "right" }}><a className="icon-btn" href={"#/project/" + p.id} aria-label="View" style={{ textDecoration: "none" }}>↗</a> <button className="icon-btn" aria-label="Upload live photos" title="Upload live photos" onClick={() => setEdit({ ...p, _focus: "gallery" })}>📷</button> <button className="icon-btn" aria-label="Edit" onClick={() => setEdit(p)}>✎</button> <button className="icon-btn" aria-label="Delete" onClick={() => setConfirm(p)}>🗑</button></td>
+                        <td style={{ textAlign: "right" }}><a className="icon-btn" href={"/project/" + p.id} aria-label="View" style={{ textDecoration: "none" }}>↗</a> <button className="icon-btn" aria-label="Upload live photos" title="Upload live photos" onClick={() => setEdit({ ...p, _focus: "gallery" })}>📷</button> <button className="icon-btn" aria-label="Edit" onClick={() => setEdit(p)}>✎</button> <button className="icon-btn" aria-label="Delete" onClick={() => setConfirm(p)}>🗑</button></td>
                       </motion.tr>
                     ))}
                   </tbody>
@@ -213,7 +221,8 @@ export function Admin({ projects, site, refresh, onLogout }) {
               )}
             </>
           )}
-          {tab === "inbox" && (inq == null ? <div className="empty">Loading messages…</div> : inq.length === 0 ? <div className="empty">No messages yet. Enquiries from the contact page land here.</div> :
+          {tab === "inbox" && inboxError && <div className="empty" role="alert">{inboxError} <button className="btn ghost small" onClick={loadInbox}>Retry inbox</button></div>}
+          {tab === "inbox" && !inboxError && (inq == null ? <div className="empty">Loading messages…</div> : inq.length === 0 ? <div className="empty">No messages yet. Enquiries from the contact page land here.</div> :
             inq.map((m, i) => <motion.div className="inq" key={m.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .03 }}><h4>{m.name} {m.company && <span className="note">· {m.company}</span>}</h4><div className="meta"><a href={"mailto:" + m.email}>{m.email}</a> — {m.service} — {m.createdAt ? new Date(m.createdAt).toLocaleString() : ""}</div><p>{m.message}</p><button className="btn ghost small" style={{ marginTop: 14 }} onClick={() => delInq(m)}>Delete</button></motion.div>))}
           {tab === "settings" && (
             <div className="form" style={{ maxWidth: 760 }}>

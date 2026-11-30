@@ -7,6 +7,15 @@ services:
     staticPublishPath: client/dist
     routes:
       - type: rewrite
+        source: /project/heart-sync
+        destination: /project/heart-sync/index.html
+      - type: rewrite
+        source: /project/neuro-sync
+        destination: /project/neuro-sync/index.html
+      - type: rewrite
+        source: /project/egg-incubator
+        destination: /project/egg-incubator/index.html
+      - type: rewrite
         source: /project/*
         destination: /project-shell.html
     domains:

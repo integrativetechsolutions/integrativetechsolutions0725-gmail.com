@@ -23,3 +23,5 @@ services:
     envVars:
       - key: VITE_API_URL
         value: https://integrative-tech-solutions-api.onrender.com
+      - key: VITE_GA_MEASUREMENT_ID
+        value: G-PPDL5VBG2L

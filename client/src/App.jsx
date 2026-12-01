@@ -31,17 +31,18 @@ function useRoute(initialPath) {
 }
 
 const starterProjects = PROJECTS.map(project => ({ ...project, id: project.slug, featured: true }));
+const defaultAnalyticsId = import.meta.env.VITE_GA_MEASUREMENT_ID || "";
 
 export default function App({ initialPath }) {
   const route = useRoute(initialPath);
   const [projects, setProjects] = useState(null);
-  const [site, setSite] = useState({ email: "integrativetechsolutions0725@gmail.com", phone: "+91 92521 72052" });
+  const [site, setSite] = useState({ email: "integrativetechsolutions0725@gmail.com", phone: "+91 92521 72052", analyticsId: defaultAnalyticsId });
   const [token, setToken] = useState(auth.get());
 
   const refresh = useCallback(async () => {
     await Promise.allSettled([
       api.get("/api/projects").then(p => { if (Array.isArray(p)) setProjects(p); }),
-      api.get("/api/settings").then(s => { if (s && typeof s === "object") setSite({ ...s, email: s.email || "integrativetechsolutions0725@gmail.com", phone: s.phone || "+91 92521 72052" }); }),
+      api.get("/api/settings").then(s => { if (s && typeof s === "object") setSite({ ...s, email: s.email || "integrativetechsolutions0725@gmail.com", phone: s.phone || "+91 92521 72052", analyticsId: s.analyticsId ?? defaultAnalyticsId }); }),
     ]);
   }, []);
 

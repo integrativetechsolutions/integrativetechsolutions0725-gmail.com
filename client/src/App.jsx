@@ -12,6 +12,7 @@ import { AboutPage } from "./pages/About";
 import { ContactPage } from "./pages/Contact";
 import { Admin } from "./admin/Admin";
 import { Login } from "./admin/Login";
+import { GoogleAnalytics } from "./components/GoogleAnalytics";
 
 // Retain old shared hash links while publishing crawlable page paths.
 function useRoute(initialPath) {
@@ -87,6 +88,7 @@ export default function App({ initialPath }) {
         <motion.main key={route.join("/")} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}>{page}</motion.main>
       </AnimatePresence>
       <Footer site={site} canEdit={!!token} />
+      {!token && route[0] !== "admin" && <GoogleAnalytics measurementId={site.analyticsId} />}
       <WhatsApp site={site} />
     </MotionConfig>
   );

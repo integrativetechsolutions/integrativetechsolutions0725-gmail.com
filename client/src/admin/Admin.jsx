@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Traffic } from "./Traffic";
 import { motion, AnimatePresence } from "framer-motion";
 import { ACCENTS, SETTINGS_FIELDS } from "../data";
 import { slugify, prepFile, ease } from "../lib/utils";
@@ -188,7 +189,7 @@ export function Admin({ projects, site, refresh, onLogout }) {
       <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} style={{ fontFamily: "var(--display)", fontSize: "clamp(42px,6vw,76px)", letterSpacing: "-.04em", margin: 0, lineHeight: 1 }}>Admin</motion.h1>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginTop: 10 }}><p className="note" style={{ margin: 0 }}>Changes appear on the live site instantly for every visitor.</p><button className="btn ghost small" onClick={onLogout}>Log out</button></div>
       <div className="admin-tabs" role="tablist">
-        {[["projects", "Projects"], ["inbox", "Inbox"], ["settings", "Site settings"]].map(([k, l]) => (
+        {[["projects", "Projects"], ["inbox", "Inbox"], ["traffic", "Visitors"], ["settings", "Site settings"]].map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={"chip" + (tab === k ? " on" : "")} onClick={() => setTab(k)} style={{ isolation: "isolate" }}>
             {tab === k && <motion.span layoutId="admintab" className="chip-bg" />}<span>{l}</span>
           </button>
@@ -224,6 +225,7 @@ export function Admin({ projects, site, refresh, onLogout }) {
           {tab === "inbox" && inboxError && <div className="empty" role="alert">{inboxError} <button className="btn ghost small" onClick={loadInbox}>Retry inbox</button></div>}
           {tab === "inbox" && !inboxError && (inq == null ? <div className="empty">Loading messages…</div> : inq.length === 0 ? <div className="empty">No messages yet. Enquiries from the contact page land here.</div> :
             inq.map((m, i) => <motion.div className="inq" key={m.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .03 }}><h4>{m.name} {m.company && <span className="note">· {m.company}</span>}</h4><div className="meta"><a href={"mailto:" + m.email}>{m.email}</a> — {m.service} — {m.createdAt ? new Date(m.createdAt).toLocaleString() : ""}</div><p>{m.message}</p><button className="btn ghost small" style={{ marginTop: 14 }} onClick={() => delInq(m)}>Delete</button></motion.div>))}
+          {tab === "traffic" && <Traffic />}
           {tab === "settings" && (
             <div className="form" style={{ maxWidth: 760 }}>
               {SETTINGS_FIELDS.map(([k, l, ph, full, area]) => (

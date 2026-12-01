@@ -12,6 +12,7 @@ import projectRoutes from "./routes/projects.js";
 import settingsRoutes from "./routes/settings.js";
 import inquiryRoutes from "./routes/inquiries.js";
 import uploadRoutes from "./routes/upload.js";
+import trafficRoutes from "./routes/traffic.js";
 
 const app = express();
 app.set("trust proxy", process.env.TRUST_PROXY || false);
@@ -39,6 +40,7 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/inquiries", inquiryRoutes);
 app.use("/api/upload", uploadRoutes);
+app.use("/api/traffic", trafficRoutes);
 app.use("/api", (_req, res) => res.status(404).json({ error: "Not found." }));
 
 // The built React site (client/dist), when present

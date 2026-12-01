@@ -71,6 +71,7 @@ export const FAQS = [
   ["Do you work with clients outside our city?", "Yes. We work remotely over video calls and shared progress links, and ship hardware and printed parts by courier."],
 ];
 export const SETTINGS_FIELDS = [
+  ["analyticsId", "Google Analytics measurement ID", "G-XXXXXXXXXX"],
   ["name", "Company name", "Integrative Tech Solutions", true], ["about", "Short company description (footer)", "", true, true],
   ["email", "Contact email", "hello@yourcompany.com"], ["phone", "Phone", "+91 98765 43210"],
   ["whatsapp", "WhatsApp number (with country code)", "+91 98765 43210"], ["hours", "Working hours", "Mon–Sat, 10 am – 7 pm"],

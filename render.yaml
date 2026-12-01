@@ -22,4 +22,4 @@ services:
       - integrativetechsolutions.io
     envVars:
       - key: VITE_API_URL
-        value: https://api.integrativetechsolutions.io
+        value: https://integrative-tech-solutions-api.onrender.com

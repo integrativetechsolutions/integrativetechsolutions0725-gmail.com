@@ -302,6 +302,16 @@ label.f,div.f{display:flex;flex-direction:column;gap:7px;font-size:14px;font-wei
 
 /* admin */
 .admin-tabs{display:flex;gap:8px;margin:30px 0 26px;flex-wrap:wrap}
+.traffic-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0}
+.traffic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.traffic-totals{margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.traffic-panel{min-width:0;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg2)}
+.traffic-panel h3{margin:0 0 12px}
+.traffic-panel dt{color:var(--muted)}
+.traffic-panel dd{margin:5px 0 0;font-size:clamp(26px,4vw,42px);font-variant-numeric:tabular-nums}
+.traffic-table th[scope=row]{overflow-wrap:anywhere}
+.traffic-bar{display:block;height:4px;background:var(--line);border-radius:4px;margin-top:6px}
+.traffic-bar span{display:block;height:100%;background:#5ce1e6;border-radius:inherit}
 .table{width:100%;border-collapse:collapse}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
 .table th,.table td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}

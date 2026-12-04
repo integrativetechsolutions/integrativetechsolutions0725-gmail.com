@@ -3,7 +3,7 @@ export const PROJECTS = [
   {
     "slug": "heart-sync",
     "title": "Heart Sync",
-    "tagline": "Continuous heart monitoring that turns every beat into usable insight.",
+    "tagline": "Continuous cardiac monitoring that turns every beat into actionable health insight.",
     "category": "HealthTech",
     "status": "Prototype",
     "accent": "#ff5d73",
@@ -23,8 +23,8 @@ export const PROJECTS = [
         "value": "ECG · HR · HRV"
       },
       {
-        "label": "Platform",
-        "value": "Wearable + App"
+        "label": "Ecosystem",
+        "value": "Wearable Hardware + Companion App"
       },
       {
         "label": "Alerts",
@@ -45,7 +45,7 @@ export const PROJECTS = [
   {
     "slug": "neuro-sync",
     "title": "Neuro Sync",
-    "tagline": "Brain-signal sensing for focus, wellbeing and research.",
+    "tagline": "Non-invasive brain-signal sensing built to advance focus, cognitive wellbeing and neurological research.",
     "category": "NeuroTech",
     "status": "Research",
     "accent": "#9b7bff",
@@ -65,8 +65,8 @@ export const PROJECTS = [
         "value": "EEG"
       },
       {
-        "label": "Models",
-        "value": "On-device + Cloud"
+        "label": "Architecture",
+        "value": "Edge (On-Device) + Cloud AI Models"
       },
       {
         "label": "Stage",
@@ -87,7 +87,7 @@ export const PROJECTS = [
   {
     "slug": "egg-incubator",
     "title": "Smart Egg Incubator",
-    "tagline": "Automated incubation with precise climate control and remote monitoring.",
+    "tagline": "Precision automated incubation combining remote telemetry with hands-free environmental stability.",
     "category": "AgriTech · IoT",
     "status": "Live",
     "accent": "#ffb547",

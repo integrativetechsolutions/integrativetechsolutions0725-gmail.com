@@ -7,12 +7,13 @@ import { Arrow, Logo, Icon, Reveal, Status, Marquee, CTA, PageTop, WhatsApp } fr
 
 export function Hero() {
   const [mode, setMode] = useState(0);
-  const lines = ["Hardware that", "listens. Software", "that understands."];
+  const lines = ["Innovating", "problem-solving", "products & processes."];
   const m = MODES[mode];
   return (
     <section className="hero">
       <HeroTrace onMode={setMode} />
       <div className="wrap hero-content">
+        <p className="hero-brand">Integrative Tech Solutions</p>
         <h1 aria-label={lines.join(" ")}>
           {lines.map((l, i) => (
             <span className="line" key={i} aria-hidden="true">
@@ -21,11 +22,12 @@ export function Hero() {
           ))}
         </h1>
         <motion.p className="lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .7, duration: .8, ease }}>
-          We are a research and engineering company. We design connected devices, AI and software — from the first prototype to a product people rely on every day.
+          With virtuoso skillsets and insightful engineering, we fuse diverse experience, expertise and frontier technologies to create imaginative answers across a wide array of fields.
         </motion.p>
+        <p className="hero-intro">We are an R&amp;D and engineering studio turning ambitious ideas into reliable digital, biological and hardware tools. From conceptual designs to lab prototypes, we collaborate with clients to understand their needs and bring their visions to life.</p>
         <motion.div className="hero-row" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .85, duration: .8, ease }}>
-          <a href="/projects" className="btn">See our projects <Arrow /></a>
-          <a href="/contact" className="btn ghost">Start a project</a>
+          <a href="/projects" className="btn">Explore Our Work <Arrow /></a>
+          <a href="/contact" className="btn ghost">Start a Conversation</a>
         </motion.div>
         <motion.div className="readout" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
           <span>Live signal from</span>
@@ -198,7 +200,7 @@ export function Industries() {
   return (
     <section className="block" style={{ paddingTop: 40, paddingBottom: 60 }}>
       <div className="wrap">
-        <div className="sec-head"><Reveal><h2>Industries we work with</h2></Reveal><Reveal delay={.1}><p>Our lab work in health and agriculture carries over to every sector that runs on data and devices.</p></Reveal></div>
+        <div className="sec-head"><Reveal><h2>Industries We Serve</h2></Reveal><Reveal delay={.1}><p>Data and intelligent systems connect our work across healthcare, agriculture, education, manufacturing, FinTech, logistics, retail, real estate, hospitality and public sector initiatives.</p></Reveal></div>
         <div className="industries">
           {INDUSTRIES.map(([n, c], i) => (
             <motion.span className="ind" key={n} initial={{ opacity: 0, scale: .9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * .04, duration: .4, ease }} whileHover={{ y: -3, borderColor: c }}>
@@ -257,10 +259,10 @@ export function LabBand() {
     <section className="block lab">
       <div className="wrap lab-grid">
         <div>
-          <Reveal><h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(36px,5vw,64px)", lineHeight: 1, letterSpacing: "-.035em", margin: 0 }}>Research comes first, then the product.</h2></Reveal>
-          <Reveal delay={.1}><p style={{ color: "var(--muted)", maxWidth: "50ch", marginTop: 22 }}>Our lab works where biology, electronics and software meet. Every service we sell is something we have built and tested on our own projects first.</p></Reveal>
+          <Reveal><h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(36px,5vw,64px)", lineHeight: 1, letterSpacing: "-.035em", margin: 0 }}>Our Philosophy: Research First, Product Second</h2></Reveal>
+          <Reveal delay={.1}><p style={{ color: "var(--muted)", maxWidth: "50ch", marginTop: 22 }}>Our lab operates at the intersection of biology, electronics and code. Every capability we offer to clients has been tested on our own internal inventions first.</p></Reveal>
           <div className="principles">
-            {[["Measure the real world", "Sensors, signals and field data before assumptions."], ["Prototype in the open", "Short cycles, working demos and honest results."], ["Ship what lasts", "Secure, maintainable systems that keep running after launch."]].map(([b, s], i) => (
+            {[["Measure Reality First", "We ground every build in real-world sensor data and empirical testing before making assumptions."], ["Prototype in the Open", "We work in rapid, transparent sprints with tangible demos at every milestone."], ["Engineer for Longevity", "We build secure, maintainable systems designed to perform long after launch day."]].map(([b, s], i) => (
               <Reveal key={b} delay={.1 + i * .08} y={16}><div><b>{b}</b><span>{s}</span></div></Reveal>
             ))}
           </div>

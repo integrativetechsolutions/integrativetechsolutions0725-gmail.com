@@ -1,20 +1,70 @@
 // Site content: services, FAQs, industries and settings fields.
 export const ACCENTS = { heart: "#ff5d73", neuro: "#9b7bff", egg: "#ffb547", signal: "#5ce1e6", lime: "#9be37a", sky: "#5aa9ff" };
 export const SERVICES = [
-  { t: "Custom software development", d: "Business software shaped around how your team actually works — from internal tools to complete platforms.", i: ["Requirement mapping and architecture", "Scalable backends and APIs", "Long-term maintenance"] },
-  { t: "Web and mobile apps", d: "Fast, accessible apps for every screen, designed with care and built to grow.", i: ["React, Next.js and Flutter", "Native-feeling mobile experiences", "Dashboards and admin panels"] },
-  { t: "IoT and embedded systems", d: "Devices that sense, decide and connect — firmware, electronics and the cloud behind them.", i: ["Sensor integration and PCB prototyping", "ESP32, Arduino and ARM firmware", "Device fleets over MQTT and BLE"] },
-  { t: "AI and machine learning", d: "Models that learn from your data and do useful work: prediction, vision and signal analysis.", i: ["Biosignal and time-series models", "Computer vision", "On-device and cloud inference"] },
-  { t: "Cloud, APIs and DevOps", d: "Reliable infrastructure that ships fast and stays up.", i: ["CI/CD pipelines", "Secure APIs and data storage", "Monitoring and scaling"] },
-  { t: "3D printing and product design", d: "From CAD model to finished part — prototypes, enclosures, spare parts and custom objects.", i: ["FDM and resin 3D printing", "3D modelling, CAD and 3D scanning", "Enclosures, functional parts and small-batch runs"] },
-  { t: "R&D and rapid prototyping", d: "Turn an idea into something you can hold and test in weeks, not months.", i: ["Feasibility studies", "Proof-of-concept builds", "Grant and research partnerships"] },
+  {
+    "t": "Product R&D & Rapid Prototyping",
+    "d": "From feasibility studies to functional proof-of-concept builds, we validate the core idea early.",
+    "i": [
+      "Firmware for ESP32, STM32 and Arduino",
+      "PCB design and sensor integration",
+      "Feasibility studies and rapid prototyping"
+    ]
+  },
+  {
+    "t": "Physical Design & 3D Fabrication",
+    "d": "Physical products designed, tested and refined from first CAD model to small-batch manufacturing.",
+    "i": [
+      "SolidWorks and Fusion 360 CAD modeling",
+      "Custom enclosures and FDM/SLA 3D printing",
+      "Small-batch manufacturing"
+    ]
+  },
+  {
+    "t": "Artificial Intelligence & Data",
+    "d": "Intelligence built around your signals, images and workflows.",
+    "i": [
+      "Custom machine learning and biosignal processing",
+      "Computer vision and predictive analytics",
+      "Generative AI and LLM integration"
+    ]
+  },
+  {
+    "t": "Custom Software, Web & Mobile",
+    "d": "Connected software that supports the entire product lifecycle.",
+    "i": [
+      "Full-stack web platforms and iOS/Android companion apps",
+      "ERP and CRM systems",
+      "Scalable cloud infrastructure on AWS, GCP and Azure"
+    ]
+  },
+  {
+    "t": "Design, Security & Growth",
+    "d": "Thoughtful experiences and ongoing care for products built to last.",
+    "i": [
+      "UI/UX architecture and brand identity",
+      "Security auditing",
+      "Ongoing maintenance and AMC"
+    ]
+  }
 ];
 
 export const STEPS = [
-  { t: "Discover", d: "We map the problem, the people and the constraints before writing a line of code." },
-  { t: "Prototype", d: "A working model — hardware, software or both — to test the idea early." },
-  { t: "Build", d: "Production engineering, testing and design polish in short, visible cycles." },
-  { t: "Support and scale", d: "Launch, monitor and keep improving as real users arrive." },
+  {
+    "t": "Discover",
+    "d": "We immerse ourselves in your problem, users and constraints before writing a line of code or laying a circuit trace."
+  },
+  {
+    "t": "Prototype",
+    "d": "We build a functional proof of concept — hardware, software or both — to validate the core mechanics early."
+  },
+  {
+    "t": "Build",
+    "d": "We execute production engineering, rigorous QA and industrial/UI design polish in short, visible cycles."
+  },
+  {
+    "t": "Support & Scale",
+    "d": "We handle deployment, live monitoring and iterative upgrades as your user base grows."
+  }
 ];
 
 export const SERVICE_GROUPS = [

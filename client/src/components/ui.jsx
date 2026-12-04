@@ -37,8 +37,8 @@ export function CTA() {
   return (
     <section className="cta-band">
       <div className="wrap">
-        <Reveal><h2>Have an idea worth building?</h2></Reveal>
-        <Reveal delay={.1}><a href="/contact" className="btn">Start a project <Arrow /></a></Reveal>
+        <Reveal><h2>Have a Challenge Worth Solving?</h2></Reveal>
+        <Reveal delay={.1}><p>Let’s bridge the gap between your vision and a working product.</p><a href="/contact" className="btn">Start a Project <Arrow /></a></Reveal>
       </div>
     </section>
   );

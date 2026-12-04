@@ -1,3 +1,4 @@
+import { contactEmail } from "../publicContact.js";
 import { Router } from "express";
 import { Settings, SETTING_KEYS } from "../models/Settings.js";
 import { requireAdmin } from "../middleware/auth.js";
@@ -6,7 +7,8 @@ const router = Router();
 
 router.get("/", async (_req, res) => {
   const doc = await Settings.findOne({ key: "site" });
-  res.json(doc?.values || {});
+  const values = doc?.values || {};
+  res.json({ ...values, email: contactEmail(values.email) });
 });
 
 router.put("/", requireAdmin, async (req, res) => {

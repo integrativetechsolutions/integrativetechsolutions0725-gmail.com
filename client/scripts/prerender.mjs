@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "../../server/src/publicContact.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import React from "react";
@@ -14,7 +15,7 @@ try {
   const { PROJECTS } = await vite.ssrLoadModule("/../server/src/seedData.js");
   const { slugify } = await vite.ssrLoadModule("/src/lib/utils.js");
   const pages = [
-    ["/", "Software AI IoT and Product Engineering", "Integrative Tech Solutions builds custom software, websites, mobile apps, AI, connected devices and 3D printed prototypes."],
+    ["/", "Software AI IoT and Product Engineering", "An R&D and engineering studio turning ambitious ideas into reliable digital, biological and hardware tools, from lab prototypes to working products."],
     ["/projects", "Engineering Projects", "Explore Heart Sync, Neuro Sync and the Smart Egg Incubator from Integrative Tech Solutions."],
     ["/services", "Technology and Engineering Services", "Explore software development, AI, IoT, 3D printing, cloud and engineering services for your project."],
     ["/about", "About Our Engineering Team", "Meet Integrative Tech Solutions, a research and engineering company building devices, software and prototypes."],
@@ -30,7 +31,7 @@ try {
   for (const [route, title, description] of pages) {
     const url = origin + route;
     const schema = { "@context": "https://schema.org", "@type": "Organization", name: brand, url: origin,
-      logo: origin + "/logo.png", email: "integrativetechsolutions0725@gmail.com" };
+      logo: origin + "/logo.png", email: CONTACT_EMAIL, telephone: "+919252172052" };
     const meta = '<link rel="canonical" href="' + url + '"/>' +
       '<meta name="robots" content="' + (route === "/admin" ? "noindex,nofollow" : "index,follow,max-image-preview:large") + '"/>' +
       '<meta property="og:type" content="website"/><meta property="og:site_name" content="' + brand + '"/>' +

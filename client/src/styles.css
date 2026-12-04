@@ -338,3 +338,9 @@ label.f,div.f{display:flex;flex-direction:column;gap:7px;font-size:14px;font-wei
 .inq .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
 .inq p{margin:0;white-space:pre-line}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Longer editorial hero copy remains readable across screen sizes. */
+.hero h1{font-size:clamp(36px,6.3vw,92px);max-width:22ch;line-height:1.02}
+.hero-brand{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.hero-intro{max-width:66ch;color:var(--muted);font-size:17px;line-height:1.65}
+@media(max-width:480px){.hero h1{font-size:clamp(27px,7.6vw,36px)}.hero-intro{font-size:16px}}

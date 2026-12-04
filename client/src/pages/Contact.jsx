@@ -17,10 +17,10 @@ export function ContactPage({ site }) {
     setState({ k: "busy", msg: "" });
     try {
       const result = await api.post("/api/inquiries", form);
-      if (result?.ok !== true) throw new Error("We could not confirm receipt. Please email your enquiry directly.");
+      if (result?.ok !== true) throw new Error("We could not confirm receipt. Please contact us directly.");
       setState({ k: "ok", msg: "Your enquiry has been received by our team. We'll reply by email." });
       setForm({ name: "", email: "", company: "", service: SERVICE_GROUPS[0].items[0][0], message: "" });
-    } catch (err) { setState({ k: "err", msg: (err.message || "We couldn't confirm receipt.") + " Your message is still here. Use Email your enquiry below to contact us directly." }); }
+    } catch (err) { setState({ k: "err", msg: (err.message || "We couldn't confirm receipt.") + (site.email ? " Your message is still here. Use Email your enquiry below to contact us directly." : " Your message is still here. Please call us on " + site.phone + ".") }); }
   };
   return (
     <>
@@ -35,7 +35,7 @@ export function ContactPage({ site }) {
           <div className="full" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
             <button className="btn" disabled={state.k === "busy"}>{state.k === "busy" ? "Sending…" : "Send message"} <Arrow /></button>
             <AnimatePresence mode="wait">{state.msg && <motion.span key={state.msg} className={"note " + (state.k === "ok" ? "ok" : "err")} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} role="status">{state.msg}</motion.span>}</AnimatePresence>
-            <a className="btn ghost" href={"mailto:" + site.email + "?subject=" + encodeURIComponent("Project enquiry — " + form.service) + "&body=" + encodeURIComponent("Name: " + form.name + "\nCompany: " + form.company + "\nEmail: " + form.email + "\n\n" + form.message)}>Email your enquiry</a>
+            {site.email && <a className="btn ghost" href={"mailto:" + site.email + "?subject=" + encodeURIComponent("Project enquiry — " + form.service) + "&body=" + encodeURIComponent("Name: " + form.name + "\nCompany: " + form.company + "\nEmail: " + form.email + "\n\n" + form.message)}>Email your enquiry</a>}
           </div>
         </motion.form>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .35 }}>

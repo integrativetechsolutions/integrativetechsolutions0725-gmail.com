@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, MotionConfig, useScroll, useSpring } from "framer-motion";
 import { api, auth } from "./lib/api";
+import { CONTACT_EMAIL, contactEmail } from "../../server/src/publicContact";
 import { PROJECTS } from "../../server/src/seedData";
 import { Nav, Footer, WhatsApp } from "./components/ui";
 import { Home } from "./pages/Home";
@@ -36,13 +37,13 @@ const defaultAnalyticsId = import.meta.env.VITE_GA_MEASUREMENT_ID || "";
 export default function App({ initialPath }) {
   const route = useRoute(initialPath);
   const [projects, setProjects] = useState(null);
-  const [site, setSite] = useState({ email: "integrativetechsolutions0725@gmail.com", phone: "+91 92521 72052", analyticsId: defaultAnalyticsId });
+  const [site, setSite] = useState({ email: CONTACT_EMAIL, phone: "+91 92521 72052", analyticsId: defaultAnalyticsId });
   const [token, setToken] = useState(auth.get());
 
   const refresh = useCallback(async () => {
     await Promise.allSettled([
       api.get("/api/projects").then(p => { if (Array.isArray(p)) setProjects(p); }),
-      api.get("/api/settings").then(s => { if (s && typeof s === "object") setSite({ ...s, email: s.email || "integrativetechsolutions0725@gmail.com", phone: s.phone || "+91 92521 72052", analyticsId: s.analyticsId ?? defaultAnalyticsId }); }),
+      api.get("/api/settings").then(s => { if (s && typeof s === "object") setSite({ ...s, email: contactEmail(s.email), phone: s.phone || "+91 92521 72052", analyticsId: s.analyticsId ?? defaultAnalyticsId }); }),
     ]);
   }, []);
 

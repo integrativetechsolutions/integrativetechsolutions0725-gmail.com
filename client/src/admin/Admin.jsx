@@ -6,6 +6,7 @@ import { slugify, prepFile, ease } from "../lib/utils";
 import { Media } from "../components/visuals";
 import { Status } from "../components/ui";
 import { api } from "../lib/api";
+import { mergeSettingsDraft } from "./settingsDraft";
 
 const EMPTY = { title: "", tagline: "", description: "", category: "", status: "Prototype", accent: ACCENTS.signal, visual: "orbit", year: "", featured: true, featuresText: "", statsText: "", techText: "", mediaUrl: "", mediaType: "", gallery: [] };
 const toForm = p => ({ ...EMPTY, ...p, featuresText: (p.features || []).join("\n"), statsText: (p.stats || []).map(s => `${s.label}: ${s.value}`).join("\n"), techText: (p.tech || []).join(", ") });
@@ -147,7 +148,15 @@ export function Admin({ projects, site, refresh, onLogout }) {
   const [inq, setInq] = useState(null);
   const [inboxError, setInboxError] = useState("");
   const [siteForm, setSiteForm] = useState(site);
-  useEffect(() => setSiteForm(site), [site]);
+  const editedSettings = useRef(new Set());
+  const savingSettings = useRef(false);
+  const [settingsState, setSettingsState] = useState({ kind: "idle", message: "" });
+  useEffect(() => setSiteForm(current => mergeSettingsDraft(current, site, editedSettings.current)), [site]);
+  const changeSetting = (key, value) => {
+    editedSettings.current.add(key);
+    setSiteForm(current => ({ ...current, [key]: value }));
+    setSettingsState({ kind: "dirty", message: "You have unsaved changes." });
+  };
   const flash = m => { setToast(m); setTimeout(() => setToast(""), 2400); };
   const uploader = { upload: file => api.upload(file) };
 
@@ -181,7 +190,28 @@ export function Admin({ projects, site, refresh, onLogout }) {
     catch (e) { flash("Saved in the editor — press Save project to publish"); }
   };
   const del = async p => { try { await api.del("/api/projects/" + p.id); flash("Project deleted"); await refresh(); } catch (e) { flash("Couldn't delete"); } setConfirm(null); };
-  const saveSite = async () => { const data = {}; SETTINGS_FIELDS.forEach(([k]) => { data[k] = String(siteForm[k] || "").trim(); }); try { await api.put("/api/settings", data); flash("Settings saved"); await refresh(); } catch (e) { flash("Couldn't save settings"); } };
+  const saveSite = async event => {
+    event.preventDefault();
+    if (savingSettings.current || !editedSettings.current.size) return;
+    savingSettings.current = true;
+    setSettingsState({ kind: "saving", message: "Saving your changes…" });
+    const data = Object.fromEntries([...editedSettings.current].map(key => [key, String(siteForm[key] ?? "").trim()]));
+    try {
+      const saved = await api.put("/api/settings", data);
+      if (!saved || typeof saved !== "object" || Object.keys(data).some(key => !Object.hasOwn(saved, key))) {
+        throw new Error("The server did not confirm your changes. Please try again.");
+      }
+      setSiteForm(saved);
+      // Keep edited fields protected until the post-save refresh has finished.
+      await refresh();
+      editedSettings.current.clear();
+      setSettingsState({ kind: "ok", message: "Settings saved. Your contact details and social links are updated on the website." });
+    } catch (error) {
+      setSettingsState({ kind: "error", message: "Couldn't save settings. " + error.message });
+    } finally {
+      savingSettings.current = false;
+    }
+  };
   const delInq = async m => { try { await api.del("/api/inquiries/" + m.id); setInq(x => x.filter(y => y.id !== m.id)); flash("Message deleted"); } catch (e) { flash("Couldn't delete message"); } };
 
   return (
@@ -227,15 +257,19 @@ export function Admin({ projects, site, refresh, onLogout }) {
             inq.map((m, i) => <motion.div className="inq" key={m.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .03 }}><h4>{m.name} {m.company && <span className="note">· {m.company}</span>}</h4><div className="meta"><a href={"mailto:" + m.email}>{m.email}</a> — {m.service} — {m.createdAt ? new Date(m.createdAt).toLocaleString() : ""}</div><p>{m.message}</p><button className="btn ghost small" style={{ marginTop: 14 }} onClick={() => delInq(m)}>Delete</button></motion.div>))}
           {tab === "traffic" && <Traffic />}
           {tab === "settings" && (
-            <div className="form" style={{ maxWidth: 760 }}>
+            <form className="form" style={{ maxWidth: 760 }} onSubmit={saveSite}>
               {SETTINGS_FIELDS.map(([k, l, ph, full, area]) => (
                 <label key={k} className={"f" + (full ? " full" : "")}>{l}
-                  {area ? <textarea value={siteForm[k] || ""} placeholder={ph} onChange={e => setSiteForm({ ...siteForm, [k]: e.target.value })} style={{ minHeight: 90 }} />
-                    : <input value={siteForm[k] || ""} placeholder={ph} onChange={e => setSiteForm({ ...siteForm, [k]: e.target.value })} />}
+                  {area ? <textarea disabled={settingsState.kind === "saving"} value={siteForm[k] || ""} placeholder={ph} onChange={e => changeSetting(k, e.target.value)} style={{ minHeight: 90 }} />
+                    : <input disabled={settingsState.kind === "saving"} type={k === "email" ? "email" : "text"} value={siteForm[k] || ""} placeholder={ph} onChange={e => changeSetting(k, e.target.value)} />}
                 </label>
               ))}
-              <div className="full"><button className="btn" onClick={saveSite}>Save settings</button></div>
-            </div>
+              <div className="full">
+                <p className="note">Contact email controls the public website, not your admin sign-in. Paste the full LinkedIn page or profile link to show it in the website footer.</p>
+                <button className="btn" type="submit" disabled={settingsState.kind === "saving" || !editedSettings.current.size}>{settingsState.kind === "saving" ? "Saving…" : "Save settings"}</button>
+                {settingsState.message && <p className={"note " + (settingsState.kind === "error" ? "err" : settingsState.kind === "ok" ? "ok" : "")} role={settingsState.kind === "error" ? "alert" : "status"}>{settingsState.message}</p>}
+              </div>
+            </form>
           )}
         </motion.div>
       </AnimatePresence>

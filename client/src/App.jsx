@@ -68,7 +68,7 @@ export default function App({ initialPath }) {
   const logout = () => { auth.set(null); setToken(null); };
 
   let page;
-  const publicProjects = projects ?? starterProjects;
+  const publicProjects = projects?.length ? projects : starterProjects;
   switch (route[0]) {
     case "projects": page = <ProjectsPage projects={publicProjects} />; break;
     case "project": page = <ProjectDetail id={route[1]} projects={publicProjects} />; break;
